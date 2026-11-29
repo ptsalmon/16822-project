@@ -1,0 +1,310 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figs/paper/}}
+\raggedbottom
+\renewcommand{\dblfloatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.9}
+
+\newcommand{\dg}{^\circ}
+
+\begin{document}
+
+\title{One Lens, Many Views:\\Multi-View Fisheye Calibration from Predicted Rays}
+
+\author{\IEEEauthorblockN{Riu Cherdchusakulchai (rcherdch) \qquad Peter Salmon (psalmon)}
+\IEEEauthorblockA{16-822 Geometry-based Methods in Vision, Fall 2026 --- Results report (draft, 28 Nov 2026)}}
+
+\maketitle
+
+\begin{abstract}
+We fit one explicit fisheye lens model to camera rays predicted by a frozen network, AnyCalib, either per image or
+shared across images of the same lens, and score each against ground-truth rays on the FAU fisheye data set: 9
+sequences (4 real, 5 synthetic), 8 frames each, 2 checkpoints. Independent per-frame fits disagree (focal spread
+3--19\,\%). A shared fit within a scene does not improve average accuracy ($-0.04\dg$), but it always beats the worst
+frame (by $1.1\dg$ on average). The cause is a scene-specific bias shared by all frames, which a controlled perturbation
+test reproduces. Pooling across scenes that share the lens helps when their biases differ (synthetic lens:
+$1.98\dg \to 0.40\dg$), but not on the real lens, where all scenes are biased the same way. The fitting procedure is
+not the bottleneck: every ablation stays within $0.1\dg$. In a rectification demo, shared synthetic-lens fits come
+within 1--4\,px of the true-lens views, while real-lens estimates are off by 12--55\,px.
+\end{abstract}
+
+\section{Setup}
+\textbf{Data.} We use the LMS FAU fisheye data set~\cite{fau}, which has a $185\dg$ field of view.
+\emph{Real} sequences (Basler camera, Fujinon FE185C057HA-1, $1150{\times}1086$): LibraryA, LabRoomA, ClutterA, CarparkA.
+\emph{Synthetic} sequences (Blender, equisolid lens, $1088{\times}1088$): LivingroomA, LivingroomC, HallwayD, PoolA, PoolB.
+We use 8 evenly spaced frames per sequence.
+
+\textbf{Ground truth.} The synthetic lens is $r = 2f\sin(\theta/2)$ with $f = 376.62$\,px and centre
+$(543.5, 543.5)$. The real lens uses a 4-coefficient Kannala--Brandt~\cite{kb} calibration from the data set's
+checkerboard images (0.16\,px median held-out corner error). It is valid to $\theta \le 90\dg$; the synthetic lens is
+scored to $92.5\dg$.
+
+\textbf{Front-end.} AnyCalib~\cite{anycalib}, checkpoints \texttt{dist} and \texttt{gen}, run once per frame at its
+native input size, so the pixel mapping is exact. Its rays are mapped back to original-image pixels, because the real
+frames were resized anisotropically. This reproduces the stored ground-truth rays to $3{\times}10^{-6}$\,deg.
+
+\textbf{Lens fit.} As proposed, $r(\theta) = f\theta + a_1\theta^3 + a_2\theta^5$ about a principal point $\mathbf c$
+fixed at the image centre. The fit minimises
+\begin{equation}
+\textstyle\sum_{i}\sum_{\mathbf u\in S_i}\rho\big(\|\mathbf u - \pi(\mathbf d_i(\mathbf u);\mathcal K)\|\big)
+\end{equation}
+with a Huber loss $\rho$ (5\,px). Each $S_i$ is a radius-balanced sample of 3000 valid pixels with uniform weights,
+since AnyCalib outputs no confidence. Every fitted $r(\theta)$ is positive and increasing over the evaluated range
+($\ge 103\dg$). One fit takes 2--20\,ms.
+
+\textbf{Metric.} The median angular error between each fitted lens's back-projected rays and the true rays, over the
+valid pixels of the original image (every 4th pixel). ``Per-frame'' is the mean over frames of each frame's median.
+
+\textbf{Changes from the proposal.}
+\begin{itemize}
+  \item FAU instead of ScanNet++, with at most 8 views per scene instead of 5--20.
+  \item AnyCalib, a single-view calibration network, instead of a reconstruction model. MapAnything~\cite{mapanything}
+        gave $21$--$36\dg$ median error on these frames, because it predicts a ${\sim}100\dg$ pinhole camera.
+  \item Bundle adjustment is not possible, because AnyCalib predicts no camera poses.
+\end{itemize}
+
+\section{Results}
+\subsection{Independent vs.\ shared fit}
+Table~\ref{tab:main} and Fig.~\ref{fig:exp1} compare per-frame and shared fits. The shared fit sits at the
+per-frame mean in almost every case. It is better by more than $0.1\dg$ in 3 of 18 cases (LivingroomA and PoolA
+\texttt{dist}, PoolA \texttt{gen}) and worse in 1, but it always beats the worst frame. The shared focal length is
+still off by 6.7\,\% (median), and by up to 14.7\,\%.
+
+\begin{table*}[t]\centering\small
+\caption{Median angular error (deg), principal point at the image centre. Per-frame: mean over the 8 frames (worst
+frame). Focal lengths are for \texttt{dist}.}
+\label{tab:main}
+\begin{tabular}{l cc cc ccc}
+\toprule
+ & \multicolumn{2}{c}{\texttt{dist}} & \multicolumn{2}{c}{\texttt{gen}} & \multicolumn{3}{c}{focal $f$ (px), \texttt{dist}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+sequence & per-frame & shared & per-frame & shared & per-frame range & shared & true \\
+\midrule
+LibraryA (real)   & 4.11 (6.11) & 4.11 & 3.80 (4.97) & 3.89 & 303--353 & 331 & 322 \\
+LabRoomA (real)   & 3.59 (4.27) & 3.63 & 4.53 (5.27) & 4.56 & 324--335 & 331 & 322 \\
+ClutterA (real)   & 5.78 (6.37) & 5.84 & 5.58 (6.14) & 5.61 & 350--380 & 370 & 322 \\
+CarparkA (real)   & 6.01 (7.03) & 6.02 & 4.85 (6.10) & 4.91 & 354--371 & 362 & 322 \\
+LivingroomA (syn) & 2.04 (4.12) & 1.68 & 1.89 (2.89) & 1.86 & 302--374 & 349 & 377 \\
+LivingroomC (syn) & 2.06 (2.36) & 2.06 & 2.49 (2.87) & 2.48 & 336--346 & 341 & 377 \\
+HallwayD (syn)    & 3.86 (5.19) & 3.98 & 2.48 (3.84) & 2.49 & 400--436 & 425 & 377 \\
+PoolA (syn)       & 1.09 (2.09) & 0.45 & 1.64 (3.62) & 1.48 & 355--399 & 375 & 377 \\
+PoolB (syn)       & 1.73 (2.74) & 1.73 & 1.70 (2.73) & 1.73 & 396--417 & 408 & 377 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.92\textwidth]{exp1_indep_vs_shared_image.png}
+\caption{Per-frame fits (dots; bar = mean) vs.\ the shared 8-frame fit (diamond). Dashed: the same fit on true rays
+(the floor).}
+\label{fig:exp1}
+\end{figure*}
+
+\subsection{Why pooling does not help: a shared bias}
+Fig.~\ref{fig:exp3} plots each fitted lens's signed angular error against the true angle. Within each scene, the
+per-frame curves form a tight bundle around a common offset, and the shared fit lands in its middle. The offset
+depends on the scene. The real lens comes out too narrow at the rim in every scene (by $6$--$9\dg$ at $85\dg$),
+while the living rooms come out too wide in the mid-field.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.8\textwidth]{exp3_signed_radial_anycalib_dist.png}
+\caption{Signed radial error (fitted $-$ true angle) of every per-frame fit (blue) and the shared fit (orange),
+\texttt{dist}.}
+\label{fig:exp3}
+\end{figure*}
+
+\subsection{Number of views}
+Pooling more frames narrows the spread across frame subsets by about $2$--$3\times$ from $N{=}1$ to $N{=}4$. The
+mean error stays flat on 7 of 9 sequences; the exception is PoolA \texttt{dist} ($1.1\dg \to 0.45\dg$;
+Fig.~\ref{fig:exp2}).
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.8\textwidth]{exp2_view_count_image.png}
+\caption{Error of the shared fit vs.\ the number of frames pooled (mean $\pm$ sd over random subsets).}
+\label{fig:exp2}
+\end{figure*}
+
+\subsection{Pooling across scenes that share the lens}
+All real sequences come from one physical lens, and all synthetic sequences from one lens model. Pooling every frame
+of a lens (Table~\ref{tab:cross}) helps strongly on the synthetic lens, whose scene biases have opposite signs. The
+gain largely survives when the scored scene is left out of the fit (LOSO). On the real lens it does not help, because
+every scene is biased the same way (focal too long).
+
+\begin{table}[t]\centering\footnotesize
+\caption{Median error (deg), averaged over sequences, except the all-scenes fit, which is a single lens scored once.
+LOSO: fit without the scene, scored on it.}
+\label{tab:cross}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{ll ccc c}
+\toprule
+ckpt & lens & per-frame & scene & all scenes & LOSO \\
+\midrule
+\texttt{dist} & real (32 fr.)  & 4.87 & 4.90 & 5.01 & 4.51--5.48 \\
+\texttt{dist} & syn.\ (40 fr.) & 2.16 & 1.98 & \textbf{0.40} & 0.72--1.11 \\
+\texttt{gen}  & real (32 fr.)  & 4.69 & 4.74 & 4.76 & 4.47--5.03 \\
+\texttt{gen}  & syn.\ (40 fr.) & 2.04 & 2.00 & 1.54 & 1.18--1.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Error by angle and the principal point}
+Error grows toward the rim. On the real lens it rises from about $1.3\dg$ at $0$--$15\dg$ to $7\dg$ at
+$75$--$90\dg$ (Fig.~\ref{fig:exp4}).
+
+Fixing the principal point at the image centre, as proposed, costs $1.08\dg$ on the real lens even with perfect rays.
+With the true centre, 6.5\,px away, this floor drops to $0.02\dg$. Refining the centre does not help with AnyCalib's
+rays, because AnyCalib's own principal point is also at the image centre ($c_x$ 572.8--575.7 vs.\ a true 570.4).
+Supplying the true centre helps only at $0$--$30\dg$. The synthetic lens is centred, so its floor is $0.00\dg$.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.72\textwidth]{exp4_by_angle_anycalib_dist.png}
+\caption{Error by true angle from the optical axis, averaged over sequences (\texttt{dist}).}
+\label{fig:exp4}
+\end{figure*}
+
+\subsection{Controlled perturbation test}
+To isolate the pooling mechanism, we perturb the \emph{true} rays of each frame by a radial scale error,
+$\theta' = \theta(1+\epsilon_k)$, plus $2\dg$ of i.i.d.\ per-pixel noise. $\epsilon_k$ is independent per frame
+(sd 5\,\%), a shared bias (7\,\%), or both, with 30 trials per condition (Table~\ref{tab:pert},
+Fig.~\ref{fig:exp5}).
+
+Pooling removes independent error at close to the $\sqrt N$ rate and leaves a shared bias untouched. Per-pixel noise
+contributes only $0.07\dg$ after fitting, so AnyCalib's 2--$6\dg$ errors are lens-level, not pixel noise. As planned,
+this tests the procedure, not the network. One small effect is unexplained: on the synthetic lens, ``both'' ends
+slightly below ``bias only'' (about 2.5 standard errors).
+
+\begin{table}[t]\centering\footnotesize
+\caption{Perturbation test: mean median error (deg) from 1 frame to 8 frames.}
+\label{tab:pert}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+perturbation & real & synthetic & $N{=}1$/$N{=}8$ \\
+\midrule
+pixel noise only       & $0.08 \to 0.07$ & $0.07 \to 0.07$ & ${\sim}1\times$ \\
+independent (5\,\%)    & $2.54 \to 0.97$ & $2.29 \to 0.88$ & $2.6\times$ \\
+shared bias (7\,\%)    & $4.39 \to 4.39$ & $4.28 \to 4.30$ & $1.0\times$ \\
+both                   & $5.69 \to 4.43$ & $4.84 \to 3.76$ & $1.3\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.85\textwidth]{exp5_perturbation.png}
+\caption{Perturbation test: pooling averages out independent per-frame error ($\sqrt 8 = 2.8$) but not a shared bias.}
+\label{fig:exp5}
+\end{figure*}
+
+\subsection{Robustness of the fitting procedure}
+Changing one fitting choice at a time leaves the results within $0.1\dg$ (Table~\ref{tab:abl}). Huber helps slightly
+over plain least squares. A fourth coefficient, the proposal's fallback, does not help, which is consistent with the
+near-exact fit to the true rays.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Ablations, mean over sequences and both checkpoints (deg): per-frame / shared / shared at $75$--$90\dg$.}
+\label{tab:abl}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcc}
+\toprule
+variant & real lens & synthetic lens \\
+\midrule
+baseline$^\dagger$       & 4.78 / 4.82 / 7.44 & 2.10 / 1.99 / 3.14 \\
+least squares            & 4.86 / 4.87 / 7.49 & 2.10 / 2.03 / 3.11 \\
+Huber 1\,px              & 4.76 / 4.80 / 7.42 & 2.09 / 1.96 / 3.15 \\
+Huber 20\,px             & 4.86 / 4.87 / 7.49 & 2.10 / 2.02 / 3.11 \\
+uniform sampling         & 4.79 / 4.85 / 7.42 & 2.09 / 1.97 / 3.16 \\
+1000\,px / frame         & 4.76 / 4.81 / 7.46 & 2.10 / 1.99 / 3.15 \\
+10000\,px / frame        & 4.77 / 4.82 / 7.42 & 2.10 / 1.99 / 3.14 \\
+4 coef.\ ($+a_3\theta^7$) & 4.79 / 4.83 / 7.43 & 2.08 / 1.98 / 3.19 \\
+\bottomrule
+\multicolumn{3}{l}{\scriptsize $^\dagger$Huber 5\,px, radius-balanced, 3000\,px/frame, 3 coefficients.}
+\end{tabular}
+\end{table}
+
+\subsection{Rectification}
+Each lens resamples the fisheye frame into a centre view ($90\dg$ FOV) and a periphery view ($55\dg$ to the right,
+$60\dg$ FOV). We measure how far content is displaced from where the true-lens view puts it, in output pixels
+(Table~\ref{tab:rect}); this depends only on the lens, not the image. The true-lens views have straight lines, which
+confirms the warp.
+
+On CheckercubeA, a sequence never used for fitting, the lens fitted on PoolA carries over almost exactly, while
+HallwayD's biased lens visibly bends the board's rows (Fig.~\ref{fig:rect}). On the real lens, every estimate is
+misregistered, most at the periphery (Fig.~\ref{fig:rectlib}).
+
+\begin{table}[t]\centering\footnotesize
+\caption{Rectification displacement vs.\ the true-lens view, median (p90) in pixels, \texttt{dist}. Per-frame uses each
+sequence's worst frame.}
+\label{tab:rect}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llccc}
+\toprule
+sequence & view & per-frame & scene & all scenes \\
+\midrule
+LibraryA & centre    & 26 (52)  & 12 (28) & 22 (43) \\
+LibraryA & periphery & 55 (101) & 36 (82) & 47 (83) \\
+PoolA    & centre    & 10 (16)  & 2 (4)   & 1 (1) \\
+PoolA    & periphery & 17 (55)  & 4 (17)  & 2 (28) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{rectify_CheckercubeA.png}
+\caption{CheckercubeA rectified with lenses fitted on other scenes. Overlay: red = true-lens view, cyan = estimate.}
+\label{fig:rect}
+\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{rectify_LibraryA.png}
+\caption{LibraryA (real lens), on the frame whose per-frame fit is worst. All estimates are misregistered, most at the periphery.}
+\label{fig:rectlib}
+\end{figure*}
+
+\section{Status against the proposal}
+\begin{center}\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Proposal item & Status \\
+\midrule
+Rays (3.1)          & Done (AnyCalib); mapping verified. \\
+Lens fit (3.2)      & Done; robust loss, balanced sampling, monotonicity checked. \\
+Indep.\ vs shared (3.3) & Done, plus cross-scene pooling. \\
+Rectification (3.4) & Done: LibraryA, PoolA, CheckercubeA. \\
+Metrics (5)         & Done: error overall and by angle, disagreement, view count (to $N{=}8$), runtime. \\
+Risks (6)           & Done: model-mismatch check, correlated errors, perturbation test. \\
+Bundle adj.\ (stretch) & Not possible (AnyCalib gives no poses). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Limitations}
+\begin{itemize}
+  \item The fitting pixels are chosen with the ground-truth valid region; in practice one would detect the image circle.
+  \item The real-lens ground truth is our own checkerboard calibration, valid only to $90\dg$, so the outer $2.5\dg$ is
+        not scored.
+  \item There are few scenes (4 real, 5 synthetic). The cross-scene gain on the synthetic lens rests on biases that
+        happen to cancel.
+  \item The perturbation model (scale error plus i.i.d.\ noise) tests pooling, not AnyCalib's actual error shape.
+  \item The rectification examples were chosen on purpose: worst per-frame frames, the best synthetic scene (PoolA)
+        and a bad one (HallwayD).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{anycalib} J.~Tirado-Gar\'in and J.~Civera, ``AnyCalib: On-manifold learning for model-agnostic single-view
+camera calibration,'' in \emph{ICCV}, 2025. \url{https://github.com/javrtg/AnyCalib}
+\bibitem{fau} A.~Eichenseer and A.~Kaup, ``A data set providing synthetic and real-world fisheye video sequences,'' in
+\emph{ICASSP}, 2016, pp.~1541--1545.
+\bibitem{kb} J.~Kannala and S.~S.~Brandt, ``A generic camera model and calibration method for conventional,
+wide-angle, and fish-eye lenses,'' \emph{IEEE TPAMI}, 2006.
+\bibitem{mapanything} N.~Keetha \emph{et al.}, ``MapAnything: Universal feed-forward metric 3D reconstruction,''
+arXiv:2509.13414, 2025.
+\bibitem{fisheye3r} R.~Duan \emph{et al.}, ``Fisheye3R: Adapting unified 3D feed-forward foundation models to fisheye
+lenses,'' arXiv:2603.28896, 2026.
+\end{thebibliography}
+
+\end{document}

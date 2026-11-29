@@ -1,0 +1,110 @@
+{
+ "LibraryA": {
+  "centre (FOV 90\u00b0)": {
+   "per-frame (frame 1)": {
+    "px_median": 26.010821807300815,
+    "px_p90": 51.76577549046962,
+    "deg_median": 3.4698299200131677
+   },
+   "shared (scene, 8 frames)": {
+    "px_median": 12.167301738251771,
+    "px_p90": 28.47519683279107,
+    "deg_median": 1.7465927121723097
+   },
+   "shared (lens, 32 frames)": {
+    "px_median": 22.25068822964045,
+    "px_p90": 43.47473237387684,
+    "deg_median": 2.968892772360416
+   }
+  },
+  "periphery (yaw 55\u00b0, FOV 60\u00b0)": {
+   "per-frame (frame 1)": {
+    "px_median": 54.57571052181894,
+    "px_p90": 101.34616944473933,
+    "deg_median": 6.219648002139036
+   },
+   "shared (scene, 8 frames)": {
+    "px_median": 36.05845948063852,
+    "px_p90": 81.52547255133061,
+    "deg_median": 4.1174806908473
+   },
+   "shared (lens, 32 frames)": {
+    "px_median": 46.76225078764777,
+    "px_p90": 83.30795032836411,
+    "deg_median": 5.326323851442583
+   }
+  }
+ },
+ "PoolA": {
+  "centre (FOV 90\u00b0)": {
+   "per-frame (frame 1)": {
+    "px_median": 10.135535905381834,
+    "px_p90": 16.401540721112944,
+    "deg_median": 1.3800166779786416
+   },
+   "shared (scene, 8 frames)": {
+    "px_median": 2.2431144691132032,
+    "px_p90": 4.497419814178642,
+    "deg_median": 0.31181010291710926
+   },
+   "shared (lens, 40 frames)": {
+    "px_median": 1.1234506991147066,
+    "px_p90": 1.4369379538819913,
+    "deg_median": 0.1504721143757744
+   }
+  },
+  "periphery (yaw 55\u00b0, FOV 60\u00b0)": {
+   "per-frame (frame 1)": {
+    "px_median": 17.043677215742143,
+    "px_p90": 54.6973627034621,
+    "deg_median": 1.9436144374955258
+   },
+   "shared (scene, 8 frames)": {
+    "px_median": 3.9302543725973216,
+    "px_p90": 17.09312411643995,
+    "deg_median": 0.4338378810008031
+   },
+   "shared (lens, 40 frames)": {
+    "px_median": 2.222620412115015,
+    "px_p90": 28.182917631795764,
+    "deg_median": 0.2541874173978971
+   }
+  }
+ },
+ "CheckercubeA": {
+  "centre (FOV 90\u00b0)": {
+   "shared (PoolA, 8 frames)": {
+    "px_median": 2.2431144691132032,
+    "px_p90": 4.497419814178642,
+    "deg_median": 0.31181010291710926
+   },
+   "shared (HallwayD, 8 frames)": {
+    "px_median": 26.657277713741845,
+    "px_p90": 41.153390167150775,
+    "deg_median": 3.529869339460821
+   },
+   "shared (lens, 40 frames)": {
+    "px_median": 1.1234506991147066,
+    "px_p90": 1.4369379538819913,
+    "deg_median": 0.1504721143757744
+   }
+  },
+  "periphery (yaw 55\u00b0, FOV 60\u00b0)": {
+   "shared (PoolA, 8 frames)": {
+    "px_median": 3.9302543725973216,
+    "px_p90": 17.09312411643995,
+    "deg_median": 0.4338378810008031
+   },
+   "shared (HallwayD, 8 frames)": {
+    "px_median": 35.74029660985987,
+    "px_p90": 60.33841241745453,
+    "deg_median": 3.978352703782103
+   },
+   "shared (lens, 40 frames)": {
+    "px_median": 2.222620412115015,
+    "px_p90": 28.182917631795764,
+    "deg_median": 0.2541874173978971
+   }
+  }
+ }
+}

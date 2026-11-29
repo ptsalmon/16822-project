@@ -1,0 +1,55 @@
+anycalib_dist LibraryA    image   floor  1.08 | indep  4.11 (frames 1.96-6.11) | shared  4.11 | param-avg  4.05 | f indep 303-353 shared 331 true 322
+anycalib_dist LibraryA    true    floor  0.02 | indep  3.89 (frames 1.32-5.99) | shared  3.98 | param-avg  3.85 | f indep 301-350 shared 328 true 322
+anycalib_dist LibraryA    refined floor  0.02 | indep  4.11 (frames 1.91-6.12) | shared  4.12 | param-avg  4.04 | f indep 303-353 shared 331 true 322 | c (574.2,542.2) true (570.4,547.6)
+anycalib_dist LabRoomA    image   floor  1.08 | indep  3.59 (frames 2.80-4.27) | shared  3.63 | param-avg  3.58 | f indep 324-335 shared 331 true 322
+anycalib_dist LabRoomA    true    floor  0.02 | indep  3.71 (frames 2.93-4.32) | shared  3.67 | param-avg  3.71 | f indep 323-336 shared 330 true 322
+anycalib_dist LabRoomA    refined floor  0.02 | indep  3.63 (frames 2.82-4.32) | shared  3.65 | param-avg  3.63 | f indep 324-336 shared 331 true 322 | c (573.5,544.4) true (570.4,547.6)
+anycalib_dist ClutterA    image   floor  1.08 | indep  5.78 (frames 4.48-6.37) | shared  5.84 | param-avg  5.79 | f indep 350-380 shared 370 true 322
+anycalib_dist ClutterA    true    floor  0.02 | indep  6.08 (frames 4.63-6.64) | shared  6.10 | param-avg  6.07 | f indep 351-381 shared 369 true 322
+anycalib_dist ClutterA    refined floor  0.02 | indep  5.80 (frames 4.49-6.34) | shared  5.86 | param-avg  5.81 | f indep 350-380 shared 370 true 322 | c (574.7,543.6) true (570.4,547.6)
+anycalib_dist CarparkA    image   floor  1.08 | indep  6.01 (frames 5.28-7.03) | shared  6.02 | param-avg  6.01 | f indep 354-371 shared 362 true 322
+anycalib_dist CarparkA    true    floor  0.02 | indep  5.99 (frames 5.25-6.95) | shared  5.99 | param-avg  5.99 | f indep 350-369 shared 359 true 322
+anycalib_dist CarparkA    refined floor  0.02 | indep  6.01 (frames 5.28-7.02) | shared  6.02 | param-avg  6.01 | f indep 354-371 shared 362 true 322 | c (574.2,542.7) true (570.4,547.6)
+anycalib_dist LivingroomA image   floor  0.00 | indep  2.04 (frames 0.62-4.12) | shared  1.68 | param-avg  2.00 | f indep 302-374 shared 349 true 377
+anycalib_dist LivingroomA true    floor  0.00 | indep  2.04 (frames 0.62-4.12) | shared  1.68 | param-avg  2.00 | f indep 302-374 shared 349 true 377
+anycalib_dist LivingroomA refined floor  0.00 | indep  2.07 (frames 0.63-4.12) | shared  1.66 | param-avg  2.00 | f indep 302-374 shared 349 true 377 | c (543.2,544.3) true (543.5,543.5)
+anycalib_dist LivingroomC image   floor  0.00 | indep  2.06 (frames 1.79-2.36) | shared  2.06 | param-avg  2.06 | f indep 336-346 shared 341 true 377
+anycalib_dist LivingroomC true    floor  0.00 | indep  2.06 (frames 1.79-2.36) | shared  2.06 | param-avg  2.06 | f indep 336-346 shared 341 true 377
+anycalib_dist LivingroomC refined floor  0.00 | indep  2.05 (frames 1.79-2.36) | shared  2.06 | param-avg  2.06 | f indep 336-346 shared 341 true 377 | c (543.4,543.8) true (543.5,543.5)
+anycalib_dist HallwayD    image   floor  0.00 | indep  3.86 (frames 1.88-5.19) | shared  3.98 | param-avg  3.84 | f indep 400-436 shared 425 true 377
+anycalib_dist HallwayD    true    floor  0.00 | indep  3.86 (frames 1.88-5.19) | shared  3.98 | param-avg  3.84 | f indep 400-436 shared 425 true 377
+anycalib_dist HallwayD    refined floor  0.00 | indep  3.88 (frames 1.92-5.19) | shared  3.99 | param-avg  3.88 | f indep 400-436 shared 425 true 377 | c (543.5,543.0) true (543.5,543.5)
+anycalib_dist PoolA       image   floor  0.00 | indep  1.09 (frames 0.43-2.09) | shared  0.45 | param-avg  0.36 | f indep 355-399 shared 375 true 377
+anycalib_dist PoolA       true    floor  0.00 | indep  1.09 (frames 0.43-2.09) | shared  0.45 | param-avg  0.36 | f indep 355-399 shared 375 true 377
+anycalib_dist PoolA       refined floor  0.00 | indep  1.09 (frames 0.42-2.11) | shared  0.45 | param-avg  0.36 | f indep 355-399 shared 375 true 377 | c (543.4,543.4) true (543.5,543.5)
+anycalib_dist PoolB       image   floor  0.00 | indep  1.73 (frames 0.82-2.74) | shared  1.73 | param-avg  1.73 | f indep 396-417 shared 408 true 377
+anycalib_dist PoolB       true    floor  0.00 | indep  1.73 (frames 0.82-2.74) | shared  1.73 | param-avg  1.73 | f indep 396-417 shared 408 true 377
+anycalib_dist PoolB       refined floor  0.00 | indep  1.73 (frames 0.82-2.74) | shared  1.73 | param-avg  1.73 | f indep 396-417 shared 408 true 377 | c (543.8,542.9) true (543.5,543.5)
+anycalib_gen  LibraryA    image   floor  1.08 | indep  3.80 (frames 2.24-4.97) | shared  3.89 | param-avg  3.77 | f indep 301-329 shared 317 true 322
+anycalib_gen  LibraryA    true    floor  0.02 | indep  3.87 (frames 2.02-5.18) | shared  3.89 | param-avg  3.88 | f indep 300-324 shared 315 true 322
+anycalib_gen  LibraryA    refined floor  0.02 | indep  3.80 (frames 2.16-5.00) | shared  3.89 | param-avg  3.79 | f indep 301-329 shared 317 true 322 | c (574.1,543.2) true (570.4,547.6)
+anycalib_gen  LabRoomA    image   floor  1.08 | indep  4.53 (frames 3.84-5.27) | shared  4.56 | param-avg  4.53 | f indep 323-337 shared 329 true 322
+anycalib_gen  LabRoomA    true    floor  0.02 | indep  4.78 (frames 4.05-5.48) | shared  4.75 | param-avg  4.78 | f indep 322-336 shared 328 true 322
+anycalib_gen  LabRoomA    refined floor  0.02 | indep  4.58 (frames 3.88-5.32) | shared  4.61 | param-avg  4.58 | f indep 323-337 shared 328 true 322 | c (573.9,544.0) true (570.4,547.6)
+anycalib_gen  ClutterA    image   floor  1.08 | indep  5.58 (frames 4.80-6.14) | shared  5.61 | param-avg  5.57 | f indep 341-358 shared 351 true 322
+anycalib_gen  ClutterA    true    floor  0.02 | indep  5.78 (frames 4.87-6.40) | shared  5.76 | param-avg  5.78 | f indep 339-357 shared 350 true 322
+anycalib_gen  ClutterA    refined floor  0.02 | indep  5.59 (frames 4.80-6.15) | shared  5.62 | param-avg  5.58 | f indep 342-358 shared 351 true 322 | c (574.6,542.9) true (570.4,547.6)
+anycalib_gen  CarparkA    image   floor  1.08 | indep  4.85 (frames 3.87-6.10) | shared  4.91 | param-avg  4.86 | f indep 332-349 shared 336 true 322
+anycalib_gen  CarparkA    true    floor  0.02 | indep  4.78 (frames 3.74-5.99) | shared  4.84 | param-avg  4.79 | f indep 330-348 shared 334 true 322
+anycalib_gen  CarparkA    refined floor  0.02 | indep  4.84 (frames 3.85-6.09) | shared  4.91 | param-avg  4.85 | f indep 332-349 shared 336 true 322 | c (574.3,543.1) true (570.4,547.6)
+anycalib_gen  LivingroomA image   floor  0.00 | indep  1.89 (frames 1.13-2.89) | shared  1.86 | param-avg  1.92 | f indep 326-357 shared 345 true 377
+anycalib_gen  LivingroomA true    floor  0.00 | indep  1.89 (frames 1.13-2.89) | shared  1.86 | param-avg  1.92 | f indep 326-357 shared 345 true 377
+anycalib_gen  LivingroomA refined floor  0.00 | indep  1.89 (frames 1.14-2.89) | shared  1.86 | param-avg  1.92 | f indep 326-357 shared 345 true 377 | c (543.2,543.5) true (543.5,543.5)
+anycalib_gen  LivingroomC image   floor  0.00 | indep  2.49 (frames 2.19-2.87) | shared  2.48 | param-avg  2.48 | f indep 328-339 shared 334 true 377
+anycalib_gen  LivingroomC true    floor  0.00 | indep  2.49 (frames 2.19-2.87) | shared  2.48 | param-avg  2.48 | f indep 328-339 shared 334 true 377
+anycalib_gen  LivingroomC refined floor  0.00 | indep  2.48 (frames 2.18-2.86) | shared  2.47 | param-avg  2.48 | f indep 328-339 shared 334 true 377 | c (544.3,542.7) true (543.5,543.5)
+anycalib_gen  HallwayD    image   floor  0.00 | indep  2.48 (frames 1.07-3.84) | shared  2.49 | param-avg  2.49 | f indep 380-411 shared 399 true 377
+anycalib_gen  HallwayD    true    floor  0.00 | indep  2.48 (frames 1.07-3.84) | shared  2.49 | param-avg  2.49 | f indep 380-411 shared 399 true 377
+anycalib_gen  HallwayD    refined floor  0.00 | indep  2.51 (frames 1.09-3.84) | shared  2.48 | param-avg  2.50 | f indep 380-411 shared 399 true 377 | c (544.1,542.5) true (543.5,543.5)
+anycalib_gen  PoolA       image   floor  0.00 | indep  1.64 (frames 0.54-3.62) | shared  1.48 | param-avg  1.66 | f indep 319-375 shared 355 true 377
+anycalib_gen  PoolA       true    floor  0.00 | indep  1.64 (frames 0.54-3.62) | shared  1.48 | param-avg  1.66 | f indep 319-375 shared 355 true 377
+anycalib_gen  PoolA       refined floor  0.00 | indep  1.63 (frames 0.55-3.62) | shared  1.48 | param-avg  1.65 | f indep 319-375 shared 354 true 377 | c (544.0,543.5) true (543.5,543.5)
+anycalib_gen  PoolB       image   floor  0.00 | indep  1.70 (frames 0.63-2.73) | shared  1.73 | param-avg  1.72 | f indep 339-371 shared 355 true 377
+anycalib_gen  PoolB       true    floor  0.00 | indep  1.70 (frames 0.63-2.73) | shared  1.73 | param-avg  1.72 | f indep 339-371 shared 355 true 377
+anycalib_gen  PoolB       refined floor  0.00 | indep  1.69 (frames 0.62-2.73) | shared  1.72 | param-avg  1.72 | f indep 339-371 shared 355 true 377 | c (544.1,543.3) true (543.5,543.5)
+wrote results/experiments.json

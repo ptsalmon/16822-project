@@ -1,0 +1,119 @@
+{
+ "model": "OpenCV fisheye (Kannala-Brandt): r = f * (theta + k1 theta^3 + k2 theta^5 + k3 theta^7 + k4 theta^9)",
+ "image_size": [
+  1150,
+  1086
+ ],
+ "K": [
+  [
+   322.40737955188234,
+   0.0,
+   570.360470661516
+  ],
+  [
+   0.0,
+   322.39327271784146,
+   547.5547338161849
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "D": [
+  0.009055425627864308,
+  0.0025401045131801863,
+  -0.002429798215290951,
+  9.955439290626624e-05
+ ],
+ "rms_px": 5.137370578999846,
+ "heldout_median_px": 0.16080262529942618,
+ "heldout_p90_px": 1.114486358260287,
+ "per_image_rms_px": {
+  "Calibration3.png": 3.3734409676098687,
+  "Calibration5.png": 27.481311831125176,
+  "Calibration6.png": 2.837404975461246,
+  "Calibration7.png": 0.3951505681845437,
+  "Calibration8.png": 0.372400435411601,
+  "Calibration10.png": 0.19020673438978697,
+  "Calibration11.png": 0.1270264654023981,
+  "Calibration13.png": 0.17542983201692133,
+  "Calibration14.png": 0.11596697504738192,
+  "Calibration15.png": 0.1377167194419843,
+  "Calibration16.png": 0.2556493376713411,
+  "Calibration17.png": 0.13209588350756862,
+  "Calibration18.png": 0.1556530549934917,
+  "Calibration19.png": 0.15795827706235968,
+  "Calibration20.png": 0.1515523086755699,
+  "Calibration21.png": 0.14700656946699445,
+  "Calibration22.png": 0.12778655643621717,
+  "Calibration23.png": 0.11287223647622942,
+  "Calibration24.png": 0.13538268779749246,
+  "Calibration25.png": 0.1470554326594449,
+  "Calibration26.png": 0.08130742295402434,
+  "Calibration27.png": 0.07093865860257448,
+  "Calibration28.png": 0.30309368431825884,
+  "Calibration30.png": 0.0877607099464023,
+  "Calibration31.png": 0.43983190969109937,
+  "Calibration32.png": 0.3795490318637631,
+  "Calibration33.png": 0.2510874679434453,
+  "Calibration34.png": 0.19640329092286532,
+  "Calibration35.png": 5.564076055299426,
+  "Calibration37.png": 3.3518448558711724,
+  "Calibration39.png": 0.3410812112036162
+ },
+ "corner_theta_deg_max": 89.68306732177734,
+ "corner_error_by_angle": {
+  "0-15": [
+   41,
+   0.132,
+   0.241
+  ],
+  "15-30": [
+   125,
+   0.12,
+   0.291
+  ],
+  "30-45": [
+   244,
+   0.126,
+   0.34
+  ],
+  "45-60": [
+   188,
+   0.137,
+   0.402
+  ],
+  "60-75": [
+   181,
+   0.204,
+   0.539
+  ],
+  "75-90": [
+   62,
+   0.202,
+   0.551
+  ],
+  "90-105": [
+   27,
+   0.556,
+   6.711
+  ]
+ },
+ "dropped_images": [],
+ "board": {
+  "inner_corners": [
+   7,
+   4
+  ],
+  "square_m": 0.115
+ },
+ "rough_model": {
+  "cx": 571.8854987117327,
+  "cy": 533.2128519948692,
+  "radius_px": 557.5559924228493,
+  "f0": 345.3578941411608
+ },
+ "source": "LMS FAU fisheye data set, Calibration sequence; corners: OpenCV 4.11 findChessboardCornersSB; fit: scipy least squares"
+}
